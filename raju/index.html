@@ -2,299 +2,699 @@
 <html lang="hi">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Gokuldham Highlights • Episode Recap</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>Gokuldham Highlights — आज के एपिसोड के बेस्ट सीन और रीकैप</title>
 
-  <!-- Open Graph Tags for Facebook Preview -->
+  <!-- Open Graph Meta Tags (Facebook Link Preview के लिए) -->
+  <meta name="description" content="तारक मेहता का उल्टा चश्मा के आज के एपिसोड के सबसे मज़ेदार सीन, बेस्ट डायलॉग और पूरा रीकैप देखें।" />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="तारक मेहता का उल्टा चश्मा • खास एपिसोड हाईलाइट्स" />
-  <meta property="og:description" content="जेठालाल और गोकुलधाम के मज़ेदार डायलॉग और सीन हाईलाइट्स देखें।" />
-  <meta property="og:image" content="https://placehold.co/1200x630/111827/f59e0b?text=Gokuldham+Highlights" />
+  <meta property="og:title" content="Gokuldham Highlights — आज के एपिसोड का सबसे ज़बरदस्त सीन!" />
+  <meta property="og:description" content="जेठालाल का नया पंगा, बेस्ट डायलॉग और सोसाइटी का पूरा हंगामा — अभी देखें।" />
+  <meta property="og:image" content="https://placehold.co/1200x630/09090f/f59e0b?text=Gokuldham+Highlights" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="theme-color" content="#09090f" />
+
+  <!-- Google Fonts: Inter + Noto Sans Devanagari -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
   <style>
     :root {
-      --bg: #0b0f19;
-      --card: #131b2c;
-      --border: rgba(255, 255, 255, 0.08);
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --accent: #f59e0b;
-      --accent-2: #ef4444;
+      --bg-base: #09090f;
+      --bg-surface: rgba(255, 255, 255, 0.04);
+      --bg-surface-hover: rgba(255, 255, 255, 0.08);
+      --border-subtle: rgba(255, 255, 255, 0.09);
+      --accent-amber: #f59e0b;
+      --accent-orange: #ea580c;
+      --accent-gold: #fbbf24;
+      --text-primary: #f8fafc;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --radius-lg: 18px;
+      --radius-md: 14px;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    * {
+    *, *::before, *::after {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
       -webkit-tap-highlight-color: transparent;
     }
 
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Devanagari", sans-serif;
-      background: radial-gradient(circle at top, #1e293b 0%, var(--bg) 55%);
-      color: var(--text);
+      font-family: 'Inter', 'Noto Sans Devanagari', sans-serif;
+      background-color: var(--bg-base);
+      color: var(--text-primary);
+      line-height: 1.45;
       min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      padding: 12px 14px 32px;
+      overflow-x: hidden;
+      padding-bottom: 84px; /* Sticky mobile bar के लिए जगह */
+    }
+
+    /* Ambient Cinema Glow */
+    .ambient-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(110px);
+      opacity: 0.2;
+    }
+    .orb-1 {
+      width: 300px;
+      height: 300px;
+      background: var(--accent-amber);
+      top: -110px;
+      left: -80px;
+    }
+    .orb-2 {
+      width: 280px;
+      height: 280px;
+      background: var(--accent-orange);
+      bottom: 10%;
+      right: -90px;
+      opacity: 0.14;
     }
 
     .container {
       width: 100%;
-      max-width: 440px;
+      max-width: 500px;
+      margin: 0 auto;
+      padding: 0 14px;
     }
 
-    /* Compact Header */
+    /* =========================================================
+       1. Compact Top Bar (Above the Fold)
+       ========================================================= */
     .topbar {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 6px 4px 12px;
+      padding: 12px 2px 10px;
+      gap: 10px;
     }
-
     .brand {
       display: flex;
       align-items: center;
       gap: 8px;
+      min-width: 0;
+    }
+    .brand-logo {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, var(--accent-gold), var(--accent-orange));
+      color: #09090f;
       font-weight: 800;
-      font-size: 16px;
-      letter-spacing: 0.2px;
+      font-size: 13px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      box-shadow: 0 4px 14px rgba(245, 158, 11, 0.35);
     }
-
-    .brand-dot {
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      box-shadow: 0 0 12px rgba(245, 158, 11, 0.7);
+    .brand-name {
+      font-size: 13.5px;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      color: #fff;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
-
-    .badge {
+    .ep-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
       font-size: 11px;
       font-weight: 700;
-      color: var(--accent);
+      color: var(--accent-gold);
       background: rgba(245, 158, 11, 0.12);
-      border: 1px solid rgba(245, 158, 11, 0.3);
+      border: 1px solid rgba(245, 158, 11, 0.32);
       padding: 4px 10px;
       border-radius: 999px;
+      white-space: nowrap;
+      flex-shrink: 0;
     }
 
-    /* Hero Card (Above the Fold) */
+    /* =========================================================
+       2. Hero Above-the-Fold Card (Compact for 360px+ Screens)
+       ========================================================= */
     .hero-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 20px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
       overflow: hidden;
-      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.48);
+      margin-bottom: 18px;
     }
 
-    .thumb-wrap {
+    .hero-media {
       position: relative;
       width: 100%;
       aspect-ratio: 16 / 9;
-      background: #0f172a;
+      background:
+        radial-gradient(circle at 20% 25%, rgba(245, 158, 11, 0.28), transparent 52%),
+        radial-gradient(circle at 82% 78%, rgba(234, 88, 12, 0.25), transparent 55%),
+        linear-gradient(145deg, #13131f 0%, #1c1317 100%);
       overflow: hidden;
     }
-
-    .thumb-wrap img {
+    .hero-media img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
     }
-
-    .ep-pill {
+    .hero-fallback {
       position: absolute;
-      bottom: 10px;
-      left: 10px;
-      background: rgba(11, 15, 25, 0.85);
-      backdrop-filter: blur(6px);
-      border: 1px solid rgba(255, 255, 255, 0.15);
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 16px;
+      gap: 6px;
+    }
+    .hero-fallback-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      background: rgba(245, 158, 11, 0.14);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      display: grid;
+      place-items: center;
+      color: var(--accent-gold);
+    }
+    .hero-fallback-title {
+      font-size: 15px;
+      font-weight: 800;
       color: #fff;
-      font-size: 11px;
-      font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 8px;
+      letter-spacing: 0.02em;
+    }
+    .hero-fallback-sub {
+      font-size: 11.5px;
+      color: var(--accent-gold);
+      font-weight: 600;
     }
 
-    .hero-body {
-      padding: 14px 16px 16px;
+    .hero-content {
+      padding: 14px 14px 16px;
     }
-
-    .title {
+    .hero-headline {
       font-size: 18px;
       font-weight: 800;
-      line-height: 1.35;
-      margin-bottom: 6px;
+      line-height: 1.32;
+      color: #fff;
+      margin-bottom: 5px;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
     }
-
-    .subtitle {
+    .hero-subtext {
       font-size: 13px;
-      color: var(--muted);
-      line-height: 1.45;
+      color: var(--text-secondary);
       margin-bottom: 14px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
-    /* Primary Above-the-Fold CTA Button */
-    .cta-btn {
+    /* PRIMARY ABOVE-THE-FOLD CTA (Real <a> tag) */
+    .cta-primary {
+      position: relative;
       display: flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
       width: 100%;
-      padding: 14px 18px;
-      border-radius: 14px;
-      background: linear-gradient(135deg, #f59e0b 0%, #ea580c 100%);
-      color: #fff;
-      text-decoration: none;
-      font-size: 16px;
-      font-weight: 800;
-      letter-spacing: 0.2px;
-      box-shadow: 0 10px 25px rgba(234, 88, 12, 0.35);
-      transition: transform 0.15s ease, filter 0.15s ease;
-    }
-
-    .cta-btn:active {
-      transform: scale(0.97);
-      filter: brightness(0.95);
-    }
-
-    .cta-note {
-      text-align: center;
-      font-size: 11px;
-      color: var(--muted);
-      margin-top: 8px;
-    }
-
-    /* Micro-Engagement Tabs */
-    .section-label {
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--muted);
-      text-transform: uppercase;
-      letter-spacing: 0.6px;
-      margin: 18px 4px 10px;
-    }
-
-    .tabs {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-
-    .tab-btn {
-      background: var(--card);
-      border: 1px solid var(--border);
-      color: var(--muted);
-      padding: 10px 6px;
-      border-radius: 12px;
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-
-    .tab-btn.active {
-      background: rgba(245, 158, 11, 0.14);
-      border-color: var(--accent);
-      color: #fff;
-    }
-
-    .info-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
       padding: 14px 16px;
-      font-size: 13.5px;
-      line-height: 1.55;
-      color: #e2e8f0;
+      border-radius: 13px;
+      text-decoration: none;
+      font-size: 15px;
+      font-weight: 800;
+      color: #09090f;
+      background: linear-gradient(135deg, var(--accent-gold) 0%, var(--accent-amber) 48%, var(--accent-orange) 100%);
+      box-shadow: 0 10px 28px rgba(245, 158, 11, 0.38);
+      overflow: hidden;
+      transition: transform 0.2s var(--ease), box-shadow 0.2s var(--ease);
+    }
+    .cta-primary::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 60%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.42), transparent);
+      transform: skewX(-20deg);
+      animation: shimmer 3s infinite ease-in-out;
+    }
+    .cta-primary:active {
+      transform: scale(0.98);
+    }
+    .cta-primary:hover {
+      box-shadow: 0 14px 34px rgba(245, 158, 11, 0.52);
+      transform: translateY(-1px);
     }
 
-    .footer {
-      margin-top: 20px;
+    @keyframes shimmer {
+      0% { left: -100%; }
+      55%, 100% { left: 160%; }
+    }
+
+    .cta-trust {
+      margin-top: 8px;
       text-align: center;
       font-size: 11px;
-      color: #64748b;
-      line-height: 1.5;
+      color: var(--text-muted);
+    }
+
+    /* =========================================================
+       3. Below-the-Fold Micro-Engagement Cards
+       ========================================================= */
+    .section-title {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      margin: 6px 2px 10px;
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .moment-card {
+      width: 100%;
+      text-align: left;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 13px 14px;
+      color: var(--text-primary);
+      cursor: pointer;
+      transition: all 0.25s var(--ease);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-family: inherit;
+    }
+    .moment-card:hover {
+      background: var(--bg-surface-hover);
+      border-color: rgba(245, 158, 11, 0.35);
+    }
+    .moment-card.active {
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.14), rgba(234, 88, 12, 0.09));
+      border-color: var(--accent-amber);
+    }
+    .moment-left {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+    .moment-emoji {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: rgba(255, 255, 255, 0.06);
+      display: grid;
+      place-items: center;
+      font-size: 19px;
+      flex-shrink: 0;
+    }
+    .moment-name {
+      font-size: 14px;
+      font-weight: 700;
+      color: #fff;
+      display: block;
+    }
+    .moment-hint {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      display: block;
+    }
+    .moment-arrow {
+      font-size: 16px;
+      color: var(--accent-gold);
+      font-weight: 700;
+    }
+
+    /* Preview Snippet Panel */
+    .preview-panel {
+      display: none;
+      background: rgba(245, 158, 11, 0.08);
+      border: 1px solid rgba(245, 158, 11, 0.28);
+      border-radius: var(--radius-md);
+      padding: 13px 14px;
+      margin-bottom: 16px;
+      animation: fadeUp 0.28s var(--ease);
+    }
+    .preview-panel.show {
+      display: block;
+    }
+    .preview-tag {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--accent-gold);
+      margin-bottom: 4px;
+    }
+    .preview-text {
+      font-size: 13px;
+      color: #f1f5f9;
+      margin-bottom: 12px;
+      line-height: 1.55;
+    }
+    .cta-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 10px;
+      text-decoration: none;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #fff;
+      background: rgba(255, 255, 255, 0.09);
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      transition: all 0.2s var(--ease);
+    }
+    .cta-secondary:hover {
+      background: rgba(245, 158, 11, 0.18);
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* =========================================================
+       4. Recap Summary & Footer Disclaimer
+       ========================================================= */
+    .recap-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 13px 14px;
+      margin-bottom: 16px;
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      line-height: 1.55;
+    }
+    .footer {
+      text-align: center;
+      font-size: 11px;
+      color: var(--text-muted);
+      line-height: 1.55;
+      padding: 10px 6px 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    /* =========================================================
+       5. Floating Sticky Bottom Bar (Mobile Scroll Only)
+       ========================================================= */
+    .sticky-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 60;
+      background: rgba(9, 9, 15, 0.92);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-top: 1px solid rgba(245, 158, 11, 0.25);
+      padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
+      transform: translateY(110%);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.28s var(--ease);
+    }
+    .sticky-bar.visible {
+      transform: translateY(0);
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .sticky-inner {
+      max-width: 500px;
+      margin: 0 auto;
+    }
+    .sticky-cta {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: 12px;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 800;
+      color: #09090f;
+      background: linear-gradient(135deg, var(--accent-gold), var(--accent-orange));
+      box-shadow: 0 8px 20px rgba(245, 158, 11, 0.32);
+    }
+
+    @media (min-width: 640px) {
+      .sticky-bar {
+        display: none;
+      }
+      body {
+        padding-bottom: 36px;
+      }
+      .hero-headline {
+        font-size: 20px;
+      }
     }
   </style>
 </head>
 <body>
+  <!-- Ambient Background Lights -->
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+  </div>
+
   <div class="container">
-    <!-- Top Header -->
-    <div class="topbar">
+    <!-- 1. Compact Top Bar -->
+    <header class="topbar">
       <div class="brand">
-        <span class="brand-dot"></span>
-        <span>Gokuldham Highlights</span>
+        <div class="brand-logo">GH</div>
+        <span class="brand-name" id="siteName">Gokuldham Highlights</span>
       </div>
-      <span class="badge" id="epBadge">Special Recap</span>
-    </div>
+      <span class="ep-pill">Ep. Highlight • New</span>
+    </header>
 
-    <!-- Hero Card (Button directly visible without scrolling) -->
-    <div class="hero-card">
-      <div class="thumb-wrap">
-        <img id="heroImg" src="https://placehold.co/800x450/1e293b/f59e0b?text=TMKOC+Highlights" alt="Episode Highlight" />
-        <span class="ep-pill" id="epPill">Ep. Highlights</span>
+    <!-- 2. Above-the-Fold Hero Card + PRIMARY CTA -->
+    <section class="hero-card" aria-label="मुख्य हाइलाइट">
+      <div class="hero-media" id="heroMedia">
+        <div class="hero-fallback" id="heroFallback">
+          <div class="hero-fallback-icon" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="7" width="20" height="15" rx="2" ry="2"></rect>
+              <polyline points="17 2 12 7 7 2"></polyline>
+            </svg>
+          </div>
+          <div class="hero-fallback-title">Gokuldham Episode Recap</div>
+          <div class="hero-fallback-sub">आज के सबसे मज़ेदार सीन और डायलॉग</div>
+        </div>
       </div>
-      <div class="hero-body">
-        <h1 class="title" id="epTitle">जेठालाल का आज का सबसे मज़ेदार सीन और डायलॉग रीकैप</h1>
-        <p class="subtitle">पूरी हाईलाइट और अगला पार्ट देखने के लिए नीचे दिए गए बटन पर टैप करें।</p>
 
-        <!-- Direct Link Button (Above the Fold) -->
-        <a id="mainCta" class="cta-btn" href="https://asiafilm.org/4/4e7e2273b631ffca67f2d27d82c799b4" target="_blank" rel="noopener noreferrer">
-          आगे बढ़ें &rarr;
+      <div class="hero-content">
+        <h1 class="hero-headline" id="episodeTitle">जेठालाल का नया पंगा और सोसाइटी में ज़बरदस्त हंगामा!</h1>
+        <p class="hero-subtext">आज के एपिसोड के सबसे फनी पल और पूरा रीकैप एक क्लिक में देखें।</p>
+
+        <!-- Real <a> tag ताकि Facebook in-app browser इसे ब्लॉक न करे -->
+        <a id="primaryCta" href="https://example.com/your-adsterra-link" target="_blank" rel="noopener noreferrer" class="cta-primary">
+          आगे बढ़ें • Full Highlight देखें →
         </a>
-        <p class="cta-note">सुरक्षित रीडायरेक्ट • नया टैब खुलेगा</p>
+        <div class="cta-trust">नए टैब में सुरक्षित रूप से खुलेगा</div>
       </div>
+    </section>
+
+    <!-- 3. Below-the-Fold Micro-Engagement Cards -->
+    <div class="section-title">शॉर्ट हाइलाइट्स प्रीव्यू (टैप करके पढ़ें)</div>
+    <section class="cards-grid" aria-label="हाइलाइट कार्ड्स">
+      <button type="button" class="moment-card" data-key="dialogue">
+        <span class="moment-left">
+          <span class="moment-emoji">💬</span>
+          <span>
+            <span class="moment-name">बेस्ट डायलॉग</span>
+            <span class="moment-hint">आज की सबसे हंसीदार वन-लाइनर</span>
+          </span>
+        </span>
+        <span class="moment-arrow">›</span>
+      </button>
+
+      <button type="button" class="moment-card" data-key="funny">
+        <span class="moment-left">
+          <span class="moment-emoji">😂</span>
+          <span>
+            <span class="moment-name">फनी मोमेंट</span>
+            <span class="moment-hint">जेठालाल और भिड़े की मज़ेदार नोकझोंक</span>
+          </span>
+        </span>
+        <span class="moment-arrow">›</span>
+      </button>
+
+      <button type="button" class="moment-card" data-key="recap">
+        <span class="moment-left">
+          <span class="moment-emoji">⚡</span>
+          <span>
+            <span class="moment-name">सीन रीकैप</span>
+            <span class="moment-hint">आखिर में आया सबसे बड़ा मोड़</span>
+          </span>
+        </span>
+        <span class="moment-arrow">›</span>
+      </button>
+    </section>
+
+    <!-- Preview Box (Reveals on card tap) -->
+    <div class="preview-panel" id="previewPanel" aria-live="polite">
+      <div class="preview-tag" id="previewTag">SELECTED PREVIEW</div>
+      <p class="preview-text" id="previewText"></p>
+      <a id="secondaryCta" href="https://example.com/your-adsterra-link" target="_blank" rel="noopener noreferrer" class="cta-secondary">
+        पूरा हाइलाइट आगे देखें →
+      </a>
     </div>
 
-    <!-- Optional Quick Highlights Below -->
-    <div class="section-label">एपिसोड की झलकियाँ</div>
-    <div class="tabs">
-      <button class="tab-btn active" onclick="showTab(0, this)">बेस्ट डायलॉग</button>
-      <button class="tab-btn" onclick="showTab(1, this)">फनी मोमेंट</button>
-      <button class="tab-btn" onclick="showTab(2, this)">कास्ट रिएक्शन</button>
-    </div>
-    <div class="info-card" id="tabContent">
-      आज के सीन में जेठालाल की कन्फ्यूज़न और बापूजी का तड़का सबसे ज़्यादा चर्चा में रहा।
-    </div>
+    <!-- 4. Short Recap & Disclaimer -->
+    <section class="recap-box">
+      आज के एपिसोड में गोकुलधाम सोसाइटी में सुबह से ही मज़ेदार माहौल रहा और हर किरदार की कॉमेडी टाइमिंग ने फैंस का दिल जीत लिया।
+    </section>
 
-    <div class="footer">
-      यह एक फैन-मेड रीकैप और हाईलाइट पेज है।<br />
-      &copy; <span id="year"></span> Gokuldham Highlights
+    <footer class="footer">
+      <p>यह एक इंडिपेंडेंट फ़ैन रीकैप और हाइलाइट हब है। सभी नाम और पात्र उनके संबंधित कॉपीराइट धारकों के हैं।</p>
+      <p style="margin-top: 4px; opacity: 0.72;">© 2026 Gokuldham Highlights</p>
+    </footer>
+  </div>
+
+  <!-- 5. Floating Sticky Bottom CTA (Shows on mobile scroll) -->
+  <div class="sticky-bar" id="stickyBar">
+    <div class="sticky-inner">
+      <a id="stickyCta" href="https://example.com/your-adsterra-link" target="_blank" rel="noopener noreferrer" class="sticky-cta">
+        आगे बढ़ें • Full Highlight देखें →
+      </a>
     </div>
   </div>
 
   <script>
-    // यहाँ से आप अपनी सेटिंग्स कभी भी बदल सकते हैं
+    /* =========================================================
+       CONFIG (बस यहाँ अपनी असली Adsterra लिंक और इमेज बदलें)
+       ========================================================= */
     const CONFIG = {
-      adsterraLink: "https://asiafilm.org/4/4e7e2273b631ffca67f2d27d82c799b4",
-      episodeNumber: "Ep. Highlights",
-      title: "जेठालाल का आज का सबसे मज़ेदार सीन और डायलॉग रीकैप",
-      // अपनी फोटो का डायरेक्ट URL यहाँ पेस्ट करें
-      heroImageUrl: "https://placehold.co/800x450/1e293b/f59e0b?text=TMKOC+Highlights"
+      // यहाँ अपना असली Adsterra Direct Link पेस्ट करें:
+      adsterraLink: "https://example.com/your-adsterra-link",
+
+      // ब्रांड नाम और एपिसोड हेडिंग:
+      siteName: "Gokuldham Highlights",
+      episodeTitle: "जेठालाल का नया पंगा और सोसाइटी में ज़बरदस्त हंगामा!",
+
+      // अपनी थंबनेल फोटो का URL डालें (खाली रहने पर प्रीमियम कार्ड दिखेगा):
+      heroImageUrl: ""
     };
 
-    const TAB_TEXTS = [
-      "आज के सीन में जेठालाल की कन्फ्यूज़न और बापूजी का तड़का सबसे ज़्यादा चर्चा में रहा।",
-      "पोपटलाल और भिड़े के बीच हुई बहस ने गोकुलधाम में हँसी का ज़बरदस्त माहौल बना दिया।",
-      "क्लाइमेक्स के आखिर में सोसाइटी के सभी सदस्यों के रिएक्शन देखने लायक थे।"
-    ];
+    const PREVIEWS = {
+      dialogue: {
+        tag: "💬 बेस्ट डायलॉग",
+        text: "बापूजी और जेठालाल के बीच हुई बहस में निकला वो मज़ेदार डायलॉग, जिसे सुनकर पूरी सोसाइटी हंसी रोक नहीं पाई।"
+      },
+      funny: {
+        tag: "😂 फनी मोमेंट",
+        text: "सुबह की जल्दबाज़ी में हुई एक छोटी सी ग़लती ने भिड़े के सामने बड़ा ड्रामा खड़ा कर दिया और कॉमेडी टाइमिंग कमाल की रही।"
+      },
+      recap: {
+        tag: "⚡ सीन रीकैप",
+        text: "एपिसोड के आखिरी सीन में अचानक आए ट्विस्ट ने सबको चौंका दिया, अब अगले हिस्से का इंतज़ार और बढ़ गया है।"
+      }
+    };
 
-    // Config apply
-    document.getElementById("mainCta").href = CONFIG.adsterraLink;
-    document.getElementById("epPill").textContent = CONFIG.episodeNumber;
-    document.getElementById("epTitle").textContent = CONFIG.title;
-    document.getElementById("heroImg").src = CONFIG.heroImageUrl;
-    document.getElementById("year").textContent = new Date().getFullYear();
+    (function () {
+      // Apply text & real href links so Facebook in-app browser allows navigation
+      const siteNameEl = document.getElementById("siteName");
+      const titleEl = document.getElementById("episodeTitle");
+      const primaryCta = document.getElementById("primaryCta");
+      const secondaryCta = document.getElementById("secondaryCta");
+      const stickyCta = document.getElementById("stickyCta");
 
-    function showTab(index, btn) {
-      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
-      btn.classList.add("active");
-      document.getElementById("tabContent").textContent = TAB_TEXTS[index];
-    }
+      siteNameEl.textContent = CONFIG.siteName;
+      titleEl.textContent = CONFIG.episodeTitle;
+
+      const targetLink = (CONFIG.adsterraLink || "#").trim();
+      [primaryCta, secondaryCta, stickyCta].forEach((el) => {
+        el.href = targetLink;
+      });
+
+      // Load custom hero image if configured
+      if (CONFIG.heroImageUrl && CONFIG.heroImageUrl.trim() !== "") {
+        const heroMedia = document.getElementById("heroMedia");
+        const heroFallback = document.getElementById("heroFallback");
+        const img = document.createElement("img");
+        img.src = CONFIG.heroImageUrl.trim();
+        img.alt = CONFIG.episodeTitle;
+        img.onload = () => {
+          if (heroFallback) heroFallback.style.display = "none";
+        };
+        img.onerror = () => {
+          img.remove();
+          if (heroFallback) heroFallback.style.display = "flex";
+        };
+        heroMedia.appendChild(img);
+      }
+
+      // Micro-engagement card toggle
+      const cards = document.querySelectorAll(".moment-card");
+      const previewPanel = document.getElementById("previewPanel");
+      const previewTag = document.getElementById("previewTag");
+      const previewText = document.getElementById("previewText");
+
+      cards.forEach((card) => {
+        card.addEventListener("click", () => {
+          const key = card.getAttribute("data-key");
+          const data = PREVIEWS[key];
+          if (!data) return;
+
+          cards.forEach((c) => c.classList.remove("active"));
+          card.classList.add("active");
+
+          previewTag.textContent = data.tag;
+          previewText.textContent = data.text;
+          previewPanel.classList.add("show");
+        });
+      });
+
+      // Floating sticky bottom bar (visible on mobile when scrolled past primary CTA)
+      const stickyBar = document.getElementById("stickyBar");
+      if ("IntersectionObserver" in window && primaryCta) {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (!entry.isIntersecting && window.scrollY > 80) {
+                stickyBar.classList.add("visible");
+              } else {
+                stickyBar.classList.remove("visible");
+              }
+            });
+          },
+          { threshold: 0.1 }
+        );
+        observer.observe(primaryCta);
+      }
+    })();
   </script>
 </body>
 </html>
